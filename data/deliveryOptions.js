@@ -1,3 +1,4 @@
+//Delivery Options Array
 export const deliveryOptions = [{
   id: "1",
   deliveryDays: 7,
@@ -12,6 +13,7 @@ export const deliveryOptions = [{
   priceCents: 999
 }];
 
+//getDeliveryOption Function
 export function getDeliveryOption(deliveryOptionsId) {
    let deliveryOption;
 

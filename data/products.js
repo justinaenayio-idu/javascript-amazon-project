@@ -1,3 +1,4 @@
+// Function to get a product by its ID
 export function getProduct(productId) {
   let matchingProduct;
 
@@ -9,6 +10,7 @@ export function getProduct(productId) {
     return matchingProduct;
 }
 
+// Array of product objects
 export const products = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",

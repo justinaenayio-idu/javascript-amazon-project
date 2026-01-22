@@ -39,11 +39,13 @@ import {cart, addToCart} from '../data/cart.js';
 import {products} from '../data/products.js';
 import {formatCurrency} from './utils/money.js';
 
-
+// Generate the products HTML
 let productsHTML = '';
 
+// Loop through each product and create its HTML representation
 products.forEach((product) => {
   productsHTML += `
+  // Product Container
     <div class="product-container">
       <div class="product-image-container">
         <img class="product-image"
@@ -96,8 +98,10 @@ products.forEach((product) => {
   `;
 });
 
+// Insert the products HTML into the page
 document.querySelector('.js-product-grid').innerHTML = productsHTML;
 
+// Update the cart quantity display
 function updateCartQuantity() {
   let cartQuantity = 0;
 
@@ -109,6 +113,7 @@ function updateCartQuantity() {
     .innerHTML = cartQuantity;
 }
 
+// Add event listeners to all "Add to Cart" buttons
 document.querySelectorAll('.js-add-to-cart')
   .forEach((button) => {
     button.addEventListener('click', () => {

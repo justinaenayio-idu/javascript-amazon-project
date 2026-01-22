@@ -3,22 +3,27 @@ import { getProduct } from '../../data/products.js';
 import {getDeliveryOption} from '../../data/deliveryOptions.js';
 import { formatCurrency } from '../utils/money.js';
 
+//render payment summary
 export function renderPaymentSummary() {
   let productPriceCents = 0;
   let shippingPriceCents = 0;
 
+  //Calculating product prices and shipping prices
  cart.forEach((cartItem) => {
   const product = getProduct(cartItem.productId);
   productPriceCents += product.priceCents * cartItem.quantity;
 
+  //Adds shipping cost from the selected delivery option to shippingPriceCents.
   const deliveryOption = getDeliveryOption(cartItem.deliveryOptionsId);
   shippingPriceCents += deliveryOption.priceCents;
  });
 
+ //Calculating totals and taxes
  const totalBeforeTaxCents = productPriceCents + shippingPriceCents;
  const taxCents = totalBeforeTaxCents * 0.1;
  const totalCents = totalBeforeTaxCents + taxCents;
 
+ //Generating HTML for the summary
  const paymentSummaryHTML = `
     <div class="payment-summary-title">
       Order Summary
@@ -63,6 +68,8 @@ export function renderPaymentSummary() {
       Place your order
     </button>
  `;
+ 
+ //Injecting HTML into DOM
   document.querySelector('.js-payment-summary')
     .innerHTML = paymentSummaryHTML;
 }

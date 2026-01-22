@@ -1,3 +1,4 @@
+//import
 import {cart, removeFromCart, updateDeliveryOption} from '../../data/cart.js';
 import {products, getProduct} from '../../data/products.js';
 import {formatCurrency} from '../utils/money.js';
@@ -13,6 +14,7 @@ const deliveryDate = today.add(7, 'days');
 console.log(deliveryDate.format('dddd, MMMM D'));
 */
 
+//render order summary
 export function renderOrderSummary() {
   let cartSummaryHTML = '';
 
@@ -34,6 +36,7 @@ export function renderOrderSummary() {
       'dddd, MMMM D'
     );
 
+    //Building HTML for each cart item
     cartSummaryHTML += `
       <div class="cart-item-container 
       js-cart-item-container
@@ -79,6 +82,7 @@ export function renderOrderSummary() {
     `;
     });
 
+    //Generate delivery options HTML
     function deliveryOptionsHTML(matchingProduct, cartItem) {
     let html = '';
 
@@ -120,9 +124,11 @@ export function renderOrderSummary() {
     return html;
     }
 
+    //Injecting HTML into DOM
     document.querySelector('.js-order-summary')
     .innerHTML = cartSummaryHTML;
 
+    //Make delete links interactive
     document.querySelectorAll('.js-delete-link')
     .forEach((link) => {
       link.addEventListener('click', () => {

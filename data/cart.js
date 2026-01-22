@@ -1,7 +1,10 @@
+//Exported Cart Variable
 export let cart;
 
+//Load From Storage
 loadFromStorage();
 
+//loadFromStorage Function
 export function loadFromStorage() {
   cart = JSON.parse(localStorage.getItem('cart'));
 
@@ -18,10 +21,12 @@ export function loadFromStorage() {
   }
 }
 
+//saveToStorage Function
 function saveToStorage() {
   localStorage.setItem('cart', JSON.stringify(cart));
 }
 
+//addToCart Function
 export function addToCart(productId) {
   let matchingItem;
 
@@ -44,6 +49,7 @@ export function addToCart(productId) {
   saveToStorage();
 }
 
+//removeFromCart Function
 export function removeFromCart(productId) {
   const newCart = [];
 
@@ -58,6 +64,7 @@ export function removeFromCart(productId) {
   saveToStorage();
 }
 
+//updateDeliveryOption Function
 export function updateDeliveryOption(productId, deliveryOptionsId) {
     let matchingItem;
 

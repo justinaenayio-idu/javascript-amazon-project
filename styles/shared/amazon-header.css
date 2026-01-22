@@ -96,7 +96,7 @@
   margin-top: 3px;
 }
 
-.amazon-header-right-section {
+.amazon-header-right-section{
   width: 180px;
   flex-shrink: 0;
   display: flex;
@@ -105,6 +105,20 @@
 
 .orders-link {
   color: white;
+}
+
+.signin-link {
+  font-size: 12px;
+  font-weight: 700;
+  justify-content: center;
+  display: block;
+  margin-top: -4px;
+}
+
+.hello-link {
+  font-size: 18px;
+  font-weight: 700;
+  justify-content: center;
 }
 
 .returns-text {
