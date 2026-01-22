@@ -45,7 +45,7 @@ let productsHTML = '';
 // Loop through each product and create its HTML representation
 products.forEach((product) => {
   productsHTML += `
-  // Product Container
+  
     <div class="product-container">
       <div class="product-image-container">
         <img class="product-image"
