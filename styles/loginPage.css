@@ -46,9 +46,9 @@ body{
 }
 
 .container button{
-  background-color: #512da8;
+  background-color: #a39802;
   color: #fff;
-  font-size: 12px;
+  font-size: 15px;
   padding: 10px 45px;
   border: 1px solid transparent;
   border-radius: 15px;
@@ -162,7 +162,7 @@ body{
 .toggle{
   background-color: #512da8;
   height: 100%;
-  background: linear-gradient(to right, #5c6bc0, #512da8);
+  background: linear-gradient(to right, #a39802, #a39802);
   color: #fff;
   position: relative;
   left: -100%;
