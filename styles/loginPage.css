@@ -207,3 +207,125 @@ body{
 .container.active .toggle-right{
   transform: translateX(200%);
 }
+
+/* ===== PASSWORD EMOJI FEATURE ===== */
+/* Add these styles at the end of your existing CSS file */
+
+.password-input-wrapper {
+    position: relative;
+    width: 100%;
+    margin: 8px 0;
+}
+
+.password-input-wrapper input[type="password"],
+.password-input-wrapper input[type="text"] {
+    width: 100%;
+    padding-right: 15px !important; /* Remove extra padding since emoji will appear on click */
+    margin: 0;
+    background-color: #eee;
+    border: none;
+    padding: 10px 15px;
+    font-size: 13px;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.password-emoji {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%) scaleY(0.1); /* Start with closed eyes */
+    font-size: 18px;
+    cursor: pointer;
+    user-select: none;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    z-index: 2;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    border: 1px solid #ddd;
+    opacity: 0; /* Start hidden */
+    visibility: hidden; /* Start hidden */
+}
+
+.password-emoji.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) scaleY(1); /* Open up when visible */
+}
+
+.password-emoji:hover {
+    background: white;
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.password-emoji:active {
+    transform: translateY(-50%) scale(0.95);
+}
+
+/* When input is focused, show the emoji */
+.password-input-wrapper input:focus {
+    background-color: #fff;
+    box-shadow: 0 0 0 2px rgba(163, 152, 2, 0.2);
+    padding-right: 45px !important; /* Make space for emoji when focused */
+}
+
+/* When input is focused, show the emoji */
+.password-input-wrapper input:focus + .password-emoji {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(-50%) scaleY(1);
+}
+
+/* Blinking animation for fun */
+@keyframes quick-blink {
+    0%, 100% {
+        transform: translateY(-50%) scaleY(1);
+    }
+    50% {
+        transform: translateY(-50%) scaleY(0.1);
+    }
+}
+
+.password-emoji.blinking {
+    animation: quick-blink 0.3s ease;
+}
+
+/* Tooltip on hover */
+.password-emoji-tooltip {
+    position: absolute;
+    top: -35px;
+    right: 50%;
+    transform: translateX(50%);
+    background: #333;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 100;
+}
+
+.password-emoji:hover .password-emoji-tooltip {
+    opacity: 1;
+}
+
+.password-emoji-tooltip::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 4px;
+    border-style: solid;
+    border-color: #333 transparent transparent transparent;
+}
