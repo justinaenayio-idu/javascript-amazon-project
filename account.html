@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account | Amazon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="styles/pages/account.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="amazon.html"><i class="fas fa-shopping-bag"></i> Amazon</a>
+            </div>
+            <div class="user-nav">
+                <a href="#"><i class="fas fa-user"></i> Account</a>
+                <a href="#"><i class="fas fa-heart"></i> Wish List</a>
+                <a href="#"><i class="fas fa-box"></i> Orders</a>
+                <a href="#" class="cart-btn"><i class="fas fa-shopping-cart"></i> Cart (3)</a>
+                <a href="login.html" class="btn-secondary" style="color: #333; padding: 8px 15px;"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- User Greeting Banner -->
+    <section class="user-greeting fade-in">
+        <div class="greeting-container">
+            <div class="welcome-message">
+                <h1><i class="fas fa-hand-wave"></i> Welcome back, John Doe!</h1>
+                <p>Prime Member since 2022 | Last login: Today at 2:30 PM</p>
+            </div>
+            <div class="user-stats">
+                <div class="stat-item">
+                    <i class="fas fa-shopping-bag"></i>
+                    <div>12 Orders</div>
+                    <small>This year</small>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-star"></i>
+                    <div>245 Points</div>
+                    <small>Reward balance</small>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-box-open"></i>
+                    <div>3 Items</div>
+                    <small>In transit</small>
+                </div>
+                <div class="stat-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <div>Prime Member</div>
+                    <small>Renews: Dec 2024</small>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Left Column: Account Sections -->
+        <div class="account-sections">
+            <!-- Recent Orders Section -->
+            <section class="section-card fade-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-history"></i> Recent Orders</h2>
+                    <a href="#" class="view-all">View all orders →</a>
+                </div>
+                <div class="order-grid">
+                    <div class="order-item">
+                        <div class="order-date">Order #112-456789-123456 | Oct 15, 2024</div>
+                        <h4>Wireless Headphones</h4>
+                        <div class="order-total">$89.99</div>
+                        <span class="order-status status-delivered">Delivered</span>
+                        <a href="#" class="btn track-btn">Track Package</a>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-date">Order #112-456789-123457 | Oct 10, 2024</div>
+                        <h4>Smart Watch & Charger</h4>
+                        <div class="order-total">$249.99</div>
+                        <span class="order-status status-processing">Processing</span>
+                        <a href="#" class="btn track-btn">View Details</a>
+                    </div>
+                    <div class="order-item">
+                        <div class="order-date">Order #112-456789-123458 | Oct 5, 2024</div>
+                        <h4>Books Collection (3 items)</h4>
+                        <div class="order-total">$45.67</div>
+                        <span class="order-status status-delivered">Delivered</span>
+                        <a href="#" class="btn track-btn">Buy Again</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Wish List Section -->
+            <section class="section-card fade-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-heart"></i> Your Wish List</h2>
+                    <a href="#" class="view-all">View all items →</a>
+                </div>
+                <div class="wishlist-grid">
+                    <div class="wishlist-item">
+                        <div class="placeholder-img" style="height: 150px;"></div>
+                        <h4>Laptop Backpack</h4>
+                        <p>$49.99</p>
+                        <button class="btn wishlist-btn">Add to Cart</button>
+                    </div>
+                    <div class="wishlist-item">
+                        <div class="placeholder-img" style="height: 150px;"></div>
+                        <h4>Desk Lamp</h4>
+                        <p>$29.99</p>
+                        <button class="btn wishlist-btn">Add to Cart</button>
+                    </div>
+                    <div class="wishlist-item">
+                        <div class="placeholder-img" style="height: 150px;"></div>
+                        <h4>Coffee Maker</h4>
+                        <p>$79.99</p>
+                        <button class="btn wishlist-btn">Add to Cart</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Payment Methods Section -->
+            <section class="section-card fade-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-credit-card"></i> Payment Methods</h2>
+                    <a href="#" class="view-all">Manage payment →</a>
+                </div>
+                <div class="payment-methods">
+                    <div class="payment-card payment-default">
+                        <i class="fab fa-cc-visa payment-icon"></i>
+                        <div>
+                            <h4>Visa ending in 4321</h4>
+                            <p>Expires 08/2026</p>
+                        </div>
+                        <span style="margin-left: auto; color: #ff9900;">Default</span>
+                    </div>
+                    <div class="payment-card">
+                        <i class="fab fa-cc-mastercard payment-icon"></i>
+                        <div>
+                            <h4>Mastercard ending in 8765</h4>
+                            <p>Expires 05/2025</p>
+                        </div>
+                    </div>
+                    <button class="btn-secondary add-payment-btn">
+                        <i class="fas fa-plus"></i> Add Payment Method
+                    </button>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Column: Quick Actions & Recommendations -->
+        <div class="quick-actions">
+            <!-- Quick Actions Card -->
+            <div class="action-card fade-in">
+                <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+                <ul class="action-list">
+                    <li><a href="#" class="action-link"><i class="fas fa-user-edit"></i> Edit Profile</a></li>
+                    <li><a href="#" class="action-link"><i class="fas fa-lock"></i> Change Password</a></li>
+                    <li><a href="#" class="action-link"><i class="fas fa-map-marker-alt"></i> Address Book</a></li>
+                    <li><a href="#" class="action-link"><i class="fas fa-bell"></i> Notification Settings</a></li>
+                    <li><a href="#" class="action-link"><i class="fas fa-shield-alt"></i> Privacy Settings</a></li>
+                    <li><a href="#" class="action-link"><i class="fas fa-question-circle"></i> Help & Support</a></li>
+                </ul>
+            </div>
+
+            <!-- Recommendations Card -->
+            <div class="action-card fade-in">
+                <h3><i class="fas fa-lightbulb"></i> Recommended For You</h3>
+                <div class="recommendations-grid">
+                    <div class="recommendation-item">
+                        <div class="placeholder-img" style="height: 120px;"></div>
+                        <p>Smartphone Case</p>
+                        <small style="color: #b12704;">$19.99</small>
+                    </div>
+                    <div class="recommendation-item">
+                        <div class="placeholder-img" style="height: 120px;"></div>
+                        <p>Wireless Mouse</p>
+                        <small style="color: #b12704;">$29.99</small>
+                    </div>
+                    <div class="recommendation-item">
+                        <div class="placeholder-img" style="height: 120px;"></div>
+                        <p>Desk Organizer</p>
+                        <small style="color: #b12704;">$24.99</small>
+                    </div>
+                    <div class="recommendation-item">
+                        <div class="placeholder-img" style="height: 120px;"></div>
+                        <p>Water Bottle</p>
+                        <small style="color: #b12704;">$14.99</small>
+                    </div>
+                </div>
+                <a href="#" class="btn view-recommendations-btn">View All Recommendations</a>
+            </div>
+
+            <!-- Prime Membership Card -->
+            <div class="action-card prime-card fade-in">
+                <h3><i class="fas fa-crown"></i> Prime Benefits</h3>
+                <p>Enjoy exclusive benefits with your Prime membership:</p>
+                <ul class="prime-benefits">
+                    <li><i class="fas fa-shipping-fast"></i> Free One-Day Shipping</li>
+                    <li><i class="fas fa-film"></i> Prime Video Access</li>
+                    <li><i class="fas fa-music"></i> Prime Music Streaming</li>
+                    <li><i class="fas fa-book"></i> Kindle Unlimited Reading</li>
+                </ul>
+                <a href="#" class="btn prime-manage-btn">Manage Membership</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Get to Know Us</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">About Amazon</a></li>
+                    <li><a href="#">Investor Relations</a></li>
+                    <li><a href="#">Amazon Devices</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Make Money with Us</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Sell on Amazon</a></li>
+                    <li><a href="#">Sell Under Private Brands</a></li>
+                    <li><a href="#">Become an Affiliate</a></li>
+                    <li><a href="#">Advertise Your Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Amazon Payment</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Amazon Business Card</a></li>
+                    <li><a href="#">Shop with Points</a></li>
+                    <li><a href="#">Reload Your Balance</a></li>
+                    <li><a href="#">Currency Converter</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Let Us Help You</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Your Account</a></li>
+                    <li><a href="#">Shipping Rates & Policies</a></li>
+                    <li><a href="#">Returns & Replacements</a></li>
+                    <li><a href="#">Help Center</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 AmazonReplica. This is a demonstration project. Amazon is a registered trademark of Amazon.com, Inc.</p>
+            <p>
+                <a href="#">Conditions of Use</a> | 
+                <a href="#">Privacy Notice</a> | 
+                <a href="#">Your Ads Privacy Choices</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- JavaScript file -->
+    <script src="scripts/account.js"></script>
+</body>
+</html>
