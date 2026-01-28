@@ -10,6 +10,7 @@
      - If we write 1fr 1fr ... 1fr; 8 times, this will
        divide the grid into 8 columns, each taking up an
        equal amount of the space.
+       
      - repeat(8, 1fr); is a shortcut for repeating "1fr"
        8 times (instead of typing out "1fr" 8 times).
        repeat(...) is a special property that works with
@@ -153,4 +154,97 @@
   width: 100%;
   padding: 8px;
   border-radius: 50px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    background-color: #232f3e;
+    color: white;
+    padding: 40px 0;
+    margin-top: 50px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+}
+
+.footer-section h3 {
+    color: #ff9900;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #ff9900;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 30px;
+    margin-top: 30px;
+    border-top: 1px solid #3a4553;
+    color: #aaa;
+    font-size: 14px;
+    max-width: 1200px;
+    margin: 30px auto 0;
+    padding: 0 20px;
+}
+
+.footer-bottom p {
+    margin-bottom: 10px;
+}
+
+.footer-bottom a {
+    color: #aaa;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.footer-bottom a:hover {
+    color: #ff9900;
+    text-decoration: underline;
+}
+
+/* Make the Amazon header sticky at the top */
+.amazon-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure smooth scrolling behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Add padding to body to prevent content from going under header initially */
+body {
+    padding-top: 0;
+}
+
+/* Optional: Add a subtle animation when the header becomes sticky */
+.amazon-header.is-sticky {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
 }

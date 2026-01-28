@@ -186,5 +186,84 @@
         </div>
       </div>
     </div>
+
+
+        <script>
+  // Load existing cart
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+  const cartQuantityElement = document.querySelector('.cart-quantity');
+
+  function updateCartQuantity() {
+    cartQuantityElement.textContent = cart.reduce(
+      (sum, item) => sum + item.quantity,
+      0
+    );
+  }
+
+  updateCartQuantity();
+
+  // 🔑 IMAGE → PRODUCT ID MAP (matches products.js)
+  const productIdMap = {
+    'athletic-cotton-socks-6-pairs.jpg':
+      'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
+
+    'adults-plain-cotton-tshirt-2-pack-teal.jpg':
+      '15b6fc6f-327a-4ec4-896f-486349e85a3d',
+
+    'intermediate-composite-basketball.jpg':
+      '83d4ca15-0f35-48f9-b7f0-7b5a3b6a8c47'
+  };
+
+  document.querySelectorAll('.buy-again-button').forEach(button => {
+    button.addEventListener('click', () => {
+      const productContainer =
+        button.closest('.order-details-grid');
+
+      const img = productContainer.querySelector(
+        '.product-image-container img'
+      );
+
+      const imageName = img.src.split('/').pop();
+      const productId = productIdMap[imageName];
+
+      if (!productId) {
+        console.error('Unknown product:', imageName);
+        return;
+      }
+
+      button.disabled = true;
+      button.querySelector('.buy-again-message').textContent = 'Adding...';
+
+      setTimeout(() => {
+        const existingItem = cart.find(
+          item => item.productId === productId
+        );
+
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cart.push({
+            productId,
+            quantity: 1
+          });
+        }
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+        updateCartQuantity();
+
+        button.querySelector('.buy-again-message').textContent = 'Added ✓';
+
+        setTimeout(() => {
+          button.querySelector('.buy-again-message').textContent = 'Buy it again';
+          button.disabled = false;
+        }, 1200);
+      }, 500);
+    });
+  });
+</script>
+
+
+
   </body>
 </html>

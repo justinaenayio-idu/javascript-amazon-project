@@ -132,7 +132,15 @@
                             <h4>Visa ending in 4321</h4>
                             <p>Expires 08/2026</p>
                         </div>
-                        <span style="margin-left: auto; color: #ff9900;">Default</span>
+                        <span class="payment-badge badge-default">Default</span>
+                        <div class="payment-actions">
+                            <button class="action-btn" onclick="editPayment(1)">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="action-btn delete-btn" onclick="deletePaymentConfirm(1)">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
                     </div>
                     <div class="payment-card">
                         <i class="fab fa-cc-mastercard payment-icon"></i>
@@ -140,12 +148,78 @@
                             <h4>Mastercard ending in 8765</h4>
                             <p>Expires 05/2025</p>
                         </div>
+                        <div class="payment-actions">
+                            <button class="action-btn" onclick="setDefaultPayment(2)">
+                                <i class="fas fa-star"></i> Set Default
+                            </button>
+                            <button class="action-btn" onclick="editPayment(2)">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="action-btn delete-btn" onclick="deletePaymentConfirm(2)">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
                     </div>
-                    <button class="btn-secondary add-payment-btn">
+                    <button class="btn-secondary add-payment-btn" onclick="openAddPaymentModal()">
                         <i class="fas fa-plus"></i> Add Payment Method
                     </button>
                 </div>
             </section>
+
+            <!-- Addresses Section -->
+            <section class="section-card fade-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-map-marker-alt"></i> Your Addresses</h2>
+                    <a href="#" class="view-all">Manage addresses →</a>
+                </div>
+                <div class="address-grid">
+                    <div class="address-card address-default">
+                        <div class="address-header">
+                            <h4>Home</h4>
+                            <span class="address-badge">Default</span>
+                        </div>
+                        <p>John Doe</p>
+                        <p>123 Main Street, Apt 4B</p>
+                        <p>New York, NY 10001</p>
+                        <p>United States</p>
+                        <p>Phone: (555) 123-4567</p>
+                        <div class="address-actions">
+                            <button class="action-btn" onclick="editAddress(1)">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="action-btn delete-btn" onclick="deleteAddressConfirm(1)">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                    <div class="address-card">
+                        <div class="address-header">
+                            <h4>Office</h4>
+                        </div>
+                        <p>John Doe</p>
+                        <p>456 Business Ave, Suite 200</p>
+                        <p>New York, NY 10002</p>
+                        <p>United States</p>
+                        <p>Phone: (555) 987-6543</p>
+                        <div class="address-actions">
+                            <button class="action-btn" onclick="setDefaultAddress(2)">
+                                <i class="fas fa-star"></i> Set Default
+                            </button>
+                            <button class="action-btn" onclick="editAddress(2)">
+                                <i class="fas fa-edit"></i> Edit
+                            </button>
+                            <button class="action-btn delete-btn" onclick="deleteAddressConfirm(2)">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </div>
+                    </div>
+                    <button class="add-address-btn" onclick="openAddAddressModal()">
+                        <i class="fas fa-plus"></i>
+                        <span>Add New Address</span>
+                    </button>
+                </div>
+            </section>
+
         </div>
 
         <!-- Right Column: Quick Actions & Recommendations -->
@@ -206,6 +280,104 @@
         </div>
     </main>
 
+    <!-- Add Payment Modal -->
+    <div id="addPaymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Payment Method</h3>
+                <button class="close-btn" onclick="closeAddPaymentModal()">&times;</button>
+            </div>
+            <form id="addPaymentForm" onsubmit="addPaymentMethod(event)">
+                <div class="form-group">
+                    <label for="paymentType">Payment Type</label>
+                    <select id="paymentType" required onchange="updatePaymentFormFields()">
+                        <option value="">Select payment type</option>
+                        <option value="visa">Visa</option>
+                        <option value="mastercard">Mastercard</option>
+                        <option value="amex">American Express</option>
+                        <option value="paypal">PayPal</option>
+                    </select>
+                </div>
+
+                <div id="cardFields">
+                    <div class="form-group">
+                        <label for="cardNumber">Card Number</label>
+                        <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                    </div>
+                    <div class="form-group">
+                        <label for="cardName">Cardholder Name</label>
+                        <input type="text" id="cardName" placeholder="John Doe">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiryDate">Expiry Date</label>
+                            <input type="text" id="expiryDate" placeholder="MM/YYYY" maxlength="7">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" maxlength="4">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary">Add Payment Method</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Address Modal -->
+    <div id="addAddressModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Address</h3>
+                <button class="close-btn" onclick="closeAddAddressModal()">&times;</button>
+            </div>
+            <form id="addAddressForm" onsubmit="addAddress(event)">
+                <div class="form-group">
+                    <label for="addressLabel">Address Label</label>
+                    <input type="text" id="addressLabel" placeholder="Home, Office, etc." required>
+                </div>
+                <div class="form-group">
+                    <label for="fullName">Full Name</label>
+                    <input type="text" id="fullName" placeholder="John Doe" required>
+                </div>
+                <div class="form-group">
+                    <label for="streetAddress">Street Address</label>
+                    <input type="text" id="streetAddress" placeholder="123 Main Street" required>
+                </div>
+                <div class="form-group">
+                    <label for="apartment">Apartment, suite, etc. (optional)</label>
+                    <input type="text" id="apartment" placeholder="Apt 4B">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City</label>
+                        <input type="text" id="city" placeholder="New York" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State</label>
+                        <input type="text" id="state" placeholder="NY" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="zipCode">ZIP Code</label>
+                        <input type="text" id="zipCode" placeholder="10001" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="country">Country</label>
+                        <input type="text" id="country" placeholder="United States" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="phoneNumber">Phone Number</label>
+                    <input type="tel" id="phoneNumber" placeholder="(555) 123-4567" required>
+                </div>
+                <button type="submit" class="btn-primary">Add Address</button>
+            </form>
+        </div>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
@@ -255,6 +427,9 @@
             </p>
         </div>
     </footer>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification"></div>
 
     <!-- JavaScript file -->
     <script src="scripts/account.js"></script>

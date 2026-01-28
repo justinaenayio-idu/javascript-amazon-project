@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Profile | Amazon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="styles/pages/profile.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="amazon.html"><i class="fas fa-shopping-bag"></i> Amazon</a>
+            </div>
+            <div class="user-nav">
+                <a href="account.html"><i class="fas fa-user"></i> Account</a>
+                <a href="wishlist.html"><i class="fas fa-heart"></i> Wish List</a>
+                <a href="orders.html"><i class="fas fa-box"></i> Orders</a>
+                <a href="checkout.html" class="cart-btn"><i class="fas fa-shopping-cart"></i> Cart (<span id="cartCount">3</span>)</a>
+                <a href="login.html" class="btn-secondary" style="color: #333; padding: 8px 15px;"><i class="fas fa-sign-out-alt"></i> Sign Out</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header fade-in">
+        <div class="header-container">
+            <div class="back-link">
+                <a href="account.html"><i class="fas fa-arrow-left"></i> Back to Account</a>
+            </div>
+            <h1><i class="fas fa-user-circle"></i> Your Profile</h1>
+            <p>Manage your personal information and account settings</p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="profile-container">
+            <!-- Profile Picture Section -->
+            <section class="section-card fade-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-camera"></i> Profile Picture</h2>
+                </div>
+                <div class="profile-picture-section">
+                    <div class="profile-picture-container">
+                        <div class="profile-picture" id="profilePicture">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <button class="change-picture-btn" onclick="openChangePictureModal()">
+                            <i class="fas fa-camera"></i> Change Picture
+                        </button>
+                    </div>
+                    <div class="profile-picture-info">
+                        <h3>Profile Photo</h3>
+                        <p>Add a profile picture to personalize your account</p>
+                        <ul class="picture-guidelines">
+                            <li>• Recommended size: 400x400 pixels</li>
+                            <li>• Accepted formats: JPG, PNG</li>
+                            <li>• Maximum file size: 2MB</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Personal Information Section -->
+            <section class="section-card fade-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-id-card"></i> Personal Information</h2>
+                    <button class="btn-edit" onclick="toggleEditMode('personal')">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                </div>
+                <div class="info-grid" id="personalInfo">
+                    <div class="info-item">
+                        <label>Full Name</label>
+                        <p class="info-value">John Doe</p>
+                        <input type="text" class="info-input" value="John Doe" style="display: none;">
+                    </div>
+                    <div class="info-item">
+                        <label>Email Address</label>
+                        <p class="info-value">johndoe@email.com</p>
+                        <input type="email" class="info-input" value="johndoe@email.com" style="display: none;">
+                    </div>
+                    <div class="info-item">
+                        <label>Phone Number</label>
+                        <p class="info-value">(555) 123-4567</p>
+                        <input type="tel" class="info-input" value="(555) 123-4567" style="display: none;">
+                    </div>
+                    <div class="info-item">
+                        <label>Date of Birth</label>
+                        <p class="info-value">January 15, 1990</p>
+                        <input type="date" class="info-input" value="1990-01-15" style="display: none;">
+                    </div>
+                </div>
+                <div class="edit-actions" id="personalActions" style="display: none;">
+                    <button class="btn-primary" onclick="saveChanges('personal')">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                    <button class="btn-secondary" onclick="cancelEdit('personal')">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                </div>
+            </section>
+
+            <!-- Account Security Section -->
+            <section class="section-card fade-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-shield-alt"></i> Account Security</h2>
+                </div>
+                <div class="security-grid">
+                    <div class="security-item">
+                        <div class="security-icon">
+                            <i class="fas fa-lock"></i>
+                        </div>
+                        <div class="security-info">
+                            <h3>Password</h3>
+                            <p>Last changed: 3 months ago</p>
+                        </div>
+                        <button class="btn-action" onclick="openChangePasswordModal()">
+                            Change Password
+                        </button>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="security-info">
+                            <h3>Two-Factor Authentication</h3>
+                            <p>Status: <span class="status-disabled">Disabled</span></p>
+                        </div>
+                        <button class="btn-action" onclick="toggleTwoFactor()">
+                            Enable 2FA
+                        </button>
+                    </div>
+                    <div class="security-item">
+                        <div class="security-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <div class="security-info">
+                            <h3>Login History</h3>
+                            <p>Last login: Today at 2:30 PM</p>
+                        </div>
+                        <button class="btn-action" onclick="viewLoginHistory()">
+                            View History
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Preferences Section -->
+            <section class="section-card fade-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-sliders-h"></i> Preferences</h2>
+                </div>
+                <div class="preferences-grid">
+                    <div class="preference-item">
+                        <div class="preference-info">
+                            <h3><i class="fas fa-envelope"></i> Email Notifications</h3>
+                            <p>Receive order updates and promotional emails</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="emailNotifications" checked onchange="togglePreference('email')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="preference-item">
+                        <div class="preference-info">
+                            <h3><i class="fas fa-bell"></i> Push Notifications</h3>
+                            <p>Get alerts for deals and order updates</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="pushNotifications" checked onchange="togglePreference('push')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="preference-item">
+                        <div class="preference-info">
+                            <h3><i class="fas fa-sms"></i> SMS Notifications</h3>
+                            <p>Receive text messages for delivery updates</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="smsNotifications" onchange="togglePreference('sms')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                    <div class="preference-item">
+                        <div class="preference-info">
+                            <h3><i class="fas fa-ad"></i> Marketing Preferences</h3>
+                            <p>Personalized recommendations and offers</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="marketingPreferences" checked onchange="togglePreference('marketing')">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Privacy Section -->
+            <section class="section-card fade-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-shield"></i> Privacy & Data</h2>
+                </div>
+                <div class="privacy-grid">
+                    <div class="privacy-item">
+                        <i class="fas fa-download"></i>
+                        <h3>Download Your Data</h3>
+                        <p>Get a copy of your account information</p>
+                        <button class="btn-privacy" onclick="downloadData()">
+                            Request Download
+                        </button>
+                    </div>
+                    <div class="privacy-item">
+                        <i class="fas fa-eye-slash"></i>
+                        <h3>Privacy Settings</h3>
+                        <p>Control who can see your information</p>
+                        <button class="btn-privacy" onclick="managePrivacy()">
+                            Manage Settings
+                        </button>
+                    </div>
+                    <div class="privacy-item">
+                        <i class="fas fa-trash-alt"></i>
+                        <h3>Delete Account</h3>
+                        <p>Permanently remove your account</p>
+                        <button class="btn-privacy btn-danger" onclick="openDeleteAccountModal()">
+                            Delete Account
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Connected Accounts Section -->
+            <section class="section-card fade-in">
+                <div class="section-header">
+                    <h2><i class="fas fa-link"></i> Connected Accounts</h2>
+                </div>
+                <div class="connected-accounts">
+                    <div class="account-item">
+                        <div class="account-icon google">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <div class="account-info">
+                            <h3>Google</h3>
+                            <p class="status-connected">Connected</p>
+                        </div>
+                        <button class="btn-disconnect" onclick="disconnectAccount('google')">
+                            Disconnect
+                        </button>
+                    </div>
+                    <div class="account-item">
+                        <div class="account-icon facebook">
+                            <i class="fab fa-facebook"></i>
+                        </div>
+                        <div class="account-info">
+                            <h3>Facebook</h3>
+                            <p class="status-disconnected">Not Connected</p>
+                        </div>
+                        <button class="btn-connect" onclick="connectAccount('facebook')">
+                            Connect
+                        </button>
+                    </div>
+                    <div class="account-item">
+                        <div class="account-icon apple">
+                            <i class="fab fa-apple"></i>
+                        </div>
+                        <div class="account-info">
+                            <h3>Apple</h3>
+                            <p class="status-disconnected">Not Connected</p>
+                        </div>
+                        <button class="btn-connect" onclick="connectAccount('apple')">
+                            Connect
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Change Password Modal -->
+    <div id="changePasswordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Change Password</h3>
+                <button class="close-btn" onclick="closeChangePasswordModal()">&times;</button>
+            </div>
+            <form id="changePasswordForm" onsubmit="changePassword(event)">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" required minlength="8">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword" required>
+                </div>
+                <button type="submit" class="btn-primary">Change Password</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Picture Modal -->
+    <div id="changePictureModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Change Profile Picture</h3>
+                <button class="close-btn" onclick="closeChangePictureModal()">&times;</button>
+            </div>
+            <div class="upload-area">
+                <input type="file" id="pictureUpload" accept="image/*" style="display: none;" onchange="handlePictureUpload(event)">
+                <div class="upload-placeholder" onclick="document.getElementById('pictureUpload').click()">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Click to upload or drag and drop</p>
+                    <small>JPG or PNG (max 2MB)</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Account Modal -->
+    <div id="deleteAccountModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Delete Account</h3>
+                <button class="close-btn" onclick="closeDeleteAccountModal()">&times;</button>
+            </div>
+            <div class="warning-message">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h4>Are you absolutely sure?</h4>
+                <p>This action cannot be undone. This will permanently delete your account and remove all your data from our servers.</p>
+            </div>
+            <form id="deleteAccountForm" onsubmit="deleteAccount(event)">
+                <div class="form-group">
+                    <label for="confirmEmail">Type your email to confirm:</label>
+                    <input type="email" id="confirmEmail" placeholder="johndoe@email.com" required>
+                </div>
+                <button type="submit" class="btn-primary btn-danger">Delete My Account</button>
+                <button type="button" class="btn-secondary" onclick="closeDeleteAccountModal()">Cancel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Get to Know Us</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">About Amazon</a></li>
+                    <li><a href="#">Investor Relations</a></li>
+                    <li><a href="#">Amazon Devices</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Make Money with Us</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Sell on Amazon</a></li>
+                    <li><a href="#">Sell Under Private Brands</a></li>
+                    <li><a href="#">Become an Affiliate</a></li>
+                    <li><a href="#">Advertise Your Products</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Amazon Payment</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Amazon Business Card</a></li>
+                    <li><a href="#">Shop with Points</a></li>
+                    <li><a href="#">Reload Your Balance</a></li>
+                    <li><a href="#">Currency Converter</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Let Us Help You</h3>
+                <ul class="footer-links">
+                    <li><a href="#">Your Account</a></li>
+                    <li><a href="#">Shipping Rates & Policies</a></li>
+                    <li><a href="#">Returns & Replacements</a></li>
+                    <li><a href="#">Help Center</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 AmazonReplica. This is a demonstration project. Amazon is a registered trademark of Amazon.com, Inc.</p>
+            <p>
+                <a href="#">Conditions of Use</a> | 
+                <a href="#">Privacy Notice</a> | 
+                <a href="#">Your Ads Privacy Choices</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div id="notification" class="notification"></div>
+
+    <!-- JavaScript file -->
+    <script src="scripts/profile.js"></script>
+</body>
+</html>

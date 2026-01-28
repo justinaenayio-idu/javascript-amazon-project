@@ -1,512 +1,678 @@
-// Account Page JavaScript
-document.addEventListener('DOMContentLoaded', function() {
-    // ===== AUTHENTICATION CHECK =====
-    // Check if user is logged in, redirect to login if not
-    function checkAuthentication() {
-        const currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
-        
-        if (!currentUser) {
-            // Redirect to login page
-            window.location.href = 'login.html';
-            return false;
-        }
-        
-        return currentUser;
+// CART INTEGRATION
+// Step 1: Load cart from localStorage
+function loadCart() {
+    let cart = JSON.parse(localStorage.getItem('cart'));
+    
+    if (!cart) {
+        cart = [{
+            productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
+            quantity: 2,
+            deliveryOptionsId: "1"
+        }, {
+            productId: '15b6fc6f-327a-4ec4-896f-486349e85a3d',
+            quantity: 1,
+            deliveryOptionsId: '2'
+        }];
     }
     
-    // Get current user
-    const currentUser = checkAuthentication();
-    if (!currentUser) return; // Stop execution if not authenticated
-    
-    console.log('User authenticated:', currentUser.name);
-    console.log('Account page loaded successfully');
-    
-    // ===== UPDATE PAGE WITH USER DATA =====
-    function updateUserData() {
-        // Update welcome message
-        const welcomeMessage = document.querySelector('.welcome-message h1');
-        if (welcomeMessage) {
-            welcomeMessage.innerHTML = `<i class="fas fa-hand-wave"></i> Welcome back, ${currentUser.name}!`;
-        }
-        
-        // Update user stats
-        const userStats = document.querySelectorAll('.stat-item div');
-        if (userStats.length >= 2) {
-            userStats[0].textContent = `${currentUser.orders || 0} Orders`;
-            userStats[1].textContent = `${currentUser.points || 0} Points`;
-        }
-        
-        // Update join date
-        const joinDateElement = document.querySelector('.welcome-message p');
-        if (joinDateElement && currentUser.joinDate) {
-            const joinDate = new Date(currentUser.joinDate);
-            const formattedDate = joinDate.toLocaleDateString('en-US', {
-                year: 'numeric',
-                month: 'long',
-                day: 'numeric'
-            });
-            joinDateElement.innerHTML = `Prime Member since ${formattedDate} | Last login: Today at ${new Date().toLocaleTimeString('en-US', {hour: '2-digit', minute: '2-digit'})}`;
-        }
-        
-        // Update email in footer or hidden field
-        const userEmailElement = document.querySelector('#user-email');
-        if (userEmailElement) {
-            userEmailElement.textContent = currentUser.email;
-        }
-    }
-    
-    // ===== LOGOUT FUNCTIONALITY =====
-    function setupLogout() {
-        const logoutBtn = document.querySelector('a[href="login.html"]');
-        if (logoutBtn) {
-            logoutBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                // Clear session
-                sessionStorage.removeItem('currentUser');
-                
-                // Show logout confirmation
-                const originalText = this.innerHTML;
-                this.innerHTML = '<i class="fas fa-check-circle"></i> Logged Out';
-                this.style.backgroundColor = '#2ecc71';
-                
-                // Redirect after delay
-                setTimeout(() => {
-                    window.location.href = 'login.html';
-                }, 1000);
-            });
-        }
-    }
-    
-    // ===== UPDATE CART WITH USER DATA =====
-    function updateUserCart() {
-        if (currentUser.cart && currentUser.cart.length > 0) {
-            const cartBtn = document.querySelector('.cart-btn');
-            if (cartBtn) {
-                cartBtn.innerHTML = `<i class="fas fa-shopping-cart"></i> Cart (${currentUser.cart.length})`;
-            }
-        }
-    }
-    
-    // ===== INITIALIZATION =====
-    function initializePage() {
-        // Add fade-in animation to all cards with delay
-        const cards = document.querySelectorAll('.fade-in');
-        cards.forEach((card, index) => {
-            card.style.animationDelay = `${index * 0.1}s`;
-        });
-        
-        // Update page with user data
-        updateUserData();
-        
-        // Update cart
-        updateUserCart();
-        
-        // Setup logout
-        setupLogout();
-        
-        // Update last login time
-        updateLastLogin();
-        
-        // Update cart count randomly (for demo)
-        updateCartCount();
-        
-        // Update Prime renewal countdown
-        updatePrimeRenewal();
-        
-        // Add event listeners
-        addEventListeners();
-        
-        // Initialize demo features
-        initializeDemoFeatures();
-    }
-    
-    // Rest of your existing account.js functions...
-    // [Keep all your existing functions from account.js here]
-    
-    // Initialize the page
-    initializePage();
-});
+    return cart;
+}
 
+// Step 2: Calculate total cart quantity
+function calculateCartQuantity() {
+    const cart = loadCart();
+    let cartQuantity = 0;
+    
+    cart.forEach((cartItem) => {
+        cartQuantity += cartItem.quantity;
+    });
+    
+    return cartQuantity;
+}
 
-// Account Page
-document.addEventListener('DOMContentLoaded', function() {
-    console.log('Account page loaded successfully');
+// Step 3: Update cart display in header
+function updateCartDisplay() {
+    const cartButton = document.querySelector('.cart-btn');
+    if (cartButton) {
+        const cartQuantity = calculateCartQuantity();
+        cartButton.innerHTML = `<i class="fas fa-shopping-cart"></i> Cart (${cartQuantity})`;
+    }
+}
+
+// Step 4: Navigate to cart page
+function goToCart() {
+    window.location.href = 'checkout.html'; // or 'cart.html' depending on your file name
+}
+
+// Step 5: Navigate to orders page
+function goToOrders() {
+    window.location.href = 'orders.html';
+}
+
+// Step 6: Navigate to tracking page
+function goToTracking() {
+    window.location.href = 'tracking.html';
+}
+
+// Step 7: Navigate to wishlist page
+function goToWishlist() {
+    window.location.href = 'wishlist.html'; // or whatever your wishlist page is called
+}
+
+// Step 8: Navigate to account profile page
+function goToProfile() {
+    window.location.href = 'profile.html'; // or 'account-profile.html' depending on your file
+}
+
+// PAYMENT METHODS DATA
+// Step 9: Initialize payment methods data
+let paymentMethods = [
+    {
+        id: 1,
+        type: 'visa',
+        lastFour: '4321',
+        expiry: '08/2026',
+        isDefault: true,
+        holderName: 'John Doe'
+    },
+    {
+        id: 2,
+        type: 'mastercard',
+        lastFour: '8765',
+        expiry: '05/2025',
+        isDefault: false,
+        holderName: 'John Doe'
+    }
+];
+
+// Step 2: Initialize addresses data
+let addresses = [
+    {
+        id: 1,
+        label: 'Home',
+        fullName: 'John Doe',
+        street: '123 Main Street, Apt 4B',
+        city: 'New York',
+        state: 'NY',
+        zipCode: '10001',
+        country: 'United States',
+        phone: '(555) 123-4567',
+        isDefault: true
+    },
+    {
+        id: 2,
+        label: 'Office',
+        fullName: 'John Doe',
+        street: '456 Business Ave, Suite 200',
+        city: 'New York',
+        state: 'NY',
+        zipCode: '10002',
+        country: 'United States',
+        phone: '(555) 987-6543',
+        isDefault: false
+    }
+];
+
+// PAYMENT METHODS FUNCTIONS
+
+// Step 10: Open add payment modal
+function openAddPaymentModal() {
+    document.getElementById('addPaymentModal').classList.add('active');
+    document.getElementById('cardFields').style.display = 'block';
+}
+
+// Step 11: Close add payment modal
+function closeAddPaymentModal() {
+    document.getElementById('addPaymentModal').classList.remove('active');
+    document.getElementById('addPaymentForm').reset();
+}
+
+// Step 12: Update form fields based on payment type
+function updatePaymentFormFields() {
+    const paymentType = document.getElementById('paymentType').value;
+    const cardFields = document.getElementById('cardFields');
     
-    // ===== INITIALIZATION =====
-    initializePage();
+    if (paymentType === 'paypal') {
+        cardFields.style.display = 'none';
+    } else {
+        cardFields.style.display = 'block';
+    }
+}
+
+// Step 13: Add new payment method
+function addPaymentMethod(event) {
+    event.preventDefault();
     
-    // ===== FUNCTION DEFINITIONS =====
+    const paymentType = document.getElementById('paymentType').value;
+    const cardNumber = document.getElementById('cardNumber').value;
+    const cardName = document.getElementById('cardName').value;
+    const expiryDate = document.getElementById('expiryDate').value;
     
-    function initializePage() {
-        // Add fade-in animation to all cards with delay
-        const cards = document.querySelectorAll('.fade-in');
-        cards.forEach((card, index) => {
-            card.style.animationDelay = `${index * 0.1}s`;
+    const newPayment = {
+        id: Date.now(),
+        type: paymentType,
+        lastFour: cardNumber.slice(-4),
+        expiry: expiryDate,
+        isDefault: false,
+        holderName: cardName
+    };
+    
+    paymentMethods.push(newPayment);
+    renderPaymentMethods();
+    closeAddPaymentModal();
+    showNotification('Payment method added successfully!');
+}
+
+// Step 14: Render payment methods
+function renderPaymentMethods() {
+    const container = document.querySelector('.payment-methods');
+    if (!container) return;
+    
+    // Clear existing content except the add button
+    const addButton = container.querySelector('.add-payment-btn');
+    container.innerHTML = '';
+    
+    // Render each payment method
+    paymentMethods.forEach(method => {
+        const paymentCard = createPaymentCard(method);
+        container.appendChild(paymentCard);
+    });
+    
+    // Add the button back
+    if (addButton) {
+        container.appendChild(addButton);
+    }
+}
+
+// Step 15: Create payment card element
+function createPaymentCard(method) {
+    const card = document.createElement('div');
+    card.className = `payment-card ${method.isDefault ? 'payment-default' : ''}`;
+    
+    const iconClass = getPaymentIconClass(method.type);
+    
+    card.innerHTML = `
+        <i class="${iconClass} payment-icon"></i>
+        <div>
+            <h4>${capitalizeFirst(method.type)} ending in ${method.lastFour}</h4>
+            <p>Expires ${method.expiry}</p>
+        </div>
+        ${method.isDefault ? '<span class="payment-badge badge-default">Default</span>' : ''}
+        <div class="payment-actions">
+            ${!method.isDefault ? `
+                <button class="action-btn" onclick="setDefaultPayment(${method.id})">
+                    <i class="fas fa-star"></i> Set Default
+                </button>
+            ` : ''}
+            <button class="action-btn" onclick="editPayment(${method.id})">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+            <button class="action-btn delete-btn" onclick="deletePaymentConfirm(${method.id})">
+                <i class="fas fa-trash"></i> Remove
+            </button>
+        </div>
+    `;
+    
+    return card;
+}
+
+// Step 16: Get payment icon class
+function getPaymentIconClass(type) {
+    const icons = {
+        'visa': 'fab fa-cc-visa',
+        'mastercard': 'fab fa-cc-mastercard',
+        'amex': 'fab fa-cc-amex',
+        'paypal': 'fab fa-paypal'
+    };
+    return icons[type] || 'fas fa-credit-card';
+}
+
+// Step 17: Set default payment
+function setDefaultPayment(id) {
+    paymentMethods.forEach(method => method.isDefault = false);
+    const method = paymentMethods.find(m => m.id === id);
+    if (method) {
+        method.isDefault = true;
+        renderPaymentMethods();
+        showNotification('Default payment method updated!');
+    }
+}
+
+// Step 18: Edit payment (placeholder)
+function editPayment(id) {
+    showNotification('Edit payment feature - coming soon!');
+    console.log('Edit payment:', id);
+}
+
+// Step 19: Delete payment confirmation
+function deletePaymentConfirm(id) {
+    if (paymentMethods.length === 1) {
+        showNotification('You must have at least one payment method');
+        return;
+    }
+    
+    if (confirm('Are you sure you want to remove this payment method?')) {
+        paymentMethods = paymentMethods.filter(m => m.id !== id);
+        
+        // If deleted the default, make the first one default
+        if (!paymentMethods.some(m => m.isDefault)) {
+            paymentMethods[0].isDefault = true;
+        }
+        
+        renderPaymentMethods();
+        showNotification('Payment method removed');
+    }
+}
+
+// ADDRESS FUNCTIONS
+
+// Step 20: Open add address modal
+function openAddAddressModal() {
+    document.getElementById('addAddressModal').classList.add('active');
+}
+
+// Step 21: Close add address modal
+function closeAddAddressModal() {
+    document.getElementById('addAddressModal').classList.remove('active');
+    document.getElementById('addAddressForm').reset();
+}
+
+// Step 22: Add new address
+function addAddress(event) {
+    event.preventDefault();
+    
+    const newAddress = {
+        id: Date.now(),
+        label: document.getElementById('addressLabel').value,
+        fullName: document.getElementById('fullName').value,
+        street: document.getElementById('streetAddress').value,
+        apartment: document.getElementById('apartment').value,
+        city: document.getElementById('city').value,
+        state: document.getElementById('state').value,
+        zipCode: document.getElementById('zipCode').value,
+        country: document.getElementById('country').value,
+        phone: document.getElementById('phoneNumber').value,
+        isDefault: false
+    };
+    
+    addresses.push(newAddress);
+    renderAddresses();
+    closeAddAddressModal();
+    showNotification('Address added successfully!');
+}
+
+// Step 23: Render addresses
+function renderAddresses() {
+    const container = document.querySelector('.address-grid');
+    if (!container) return;
+    
+    // Clear existing content except the add button
+    const addButton = container.querySelector('.add-address-btn');
+    container.innerHTML = '';
+    
+    // Render each address
+    addresses.forEach(address => {
+        const addressCard = createAddressCard(address);
+        container.appendChild(addressCard);
+    });
+    
+    // Add the button back
+    if (addButton) {
+        container.appendChild(addButton);
+    }
+}
+
+// Step 24: Create address card element
+function createAddressCard(address) {
+    const card = document.createElement('div');
+    card.className = `address-card ${address.isDefault ? 'address-default' : ''}`;
+    
+    const fullStreet = address.apartment 
+        ? `${address.street}, ${address.apartment}` 
+        : address.street;
+    
+    card.innerHTML = `
+        <div class="address-header">
+            <h4>${address.label}</h4>
+            ${address.isDefault ? '<span class="address-badge">Default</span>' : ''}
+        </div>
+        <p>${address.fullName}</p>
+        <p>${fullStreet}</p>
+        <p>${address.city}, ${address.state} ${address.zipCode}</p>
+        <p>${address.country}</p>
+        <p>Phone: ${address.phone}</p>
+        <div class="address-actions">
+            ${!address.isDefault ? `
+                <button class="action-btn" onclick="setDefaultAddress(${address.id})">
+                    <i class="fas fa-star"></i> Set Default
+                </button>
+            ` : ''}
+            <button class="action-btn" onclick="editAddress(${address.id})">
+                <i class="fas fa-edit"></i> Edit
+            </button>
+            <button class="action-btn delete-btn" onclick="deleteAddressConfirm(${address.id})">
+                <i class="fas fa-trash"></i> Remove
+            </button>
+        </div>
+    `;
+    
+    return card;
+}
+
+// Step 25: Set default address
+function setDefaultAddress(id) {
+    addresses.forEach(address => address.isDefault = false);
+    const address = addresses.find(a => a.id === id);
+    if (address) {
+        address.isDefault = true;
+        renderAddresses();
+        showNotification('Default address updated!');
+    }
+}
+
+// Step 26: Edit address (placeholder)
+function editAddress(id) {
+    showNotification('Edit address feature - coming soon!');
+    console.log('Edit address:', id);
+}
+
+// Step 27: Delete address confirmation
+function deleteAddressConfirm(id) {
+    if (addresses.length === 1) {
+        showNotification('You must have at least one address');
+        return;
+    }
+    
+    if (confirm('Are you sure you want to remove this address?')) {
+        addresses = addresses.filter(a => a.id !== id);
+        
+        // If deleted the default, make the first one default
+        if (!addresses.some(a => a.isDefault)) {
+            addresses[0].isDefault = true;
+        }
+        
+        renderAddresses();
+        showNotification('Address removed');
+    }
+}
+
+// UTILITY FUNCTIONS
+
+// Step 28: Show notification
+function showNotification(message) {
+    const notification = document.getElementById('notification');
+    notification.textContent = message;
+    notification.classList.add('active');
+    
+    setTimeout(() => {
+        notification.classList.remove('active');
+    }, 3000);
+}
+
+// Step 29: Capitalize first letter
+function capitalizeFirst(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1);
+}
+
+// Step 30: Add product to cart
+function addToCart(productId) {
+    let cart = loadCart();
+    
+    // Find if product already exists in cart
+    let matchingItem = cart.find(item => item.productId === productId);
+    
+    if (matchingItem) {
+        // Increase quantity
+        matchingItem.quantity += 1;
+    } else {
+        // Add new product to cart
+        cart.push({
+            productId: productId,
+            quantity: 1,
+            deliveryOptionsId: '1'
         });
-        
-        // Update last login time
-        updateLastLogin();
-        
-        // Update cart count randomly (for demo)
-        updateCartCount();
-        
-        // Update Prime renewal countdown
-        updatePrimeRenewal();
-        
-        // Add event listeners
-        addEventListeners();
-        
-        // Initialize demo features
-        initializeDemoFeatures();
     }
     
-    function updateLastLogin() {
-        const now = new Date();
-        const options = { 
-            hour: '2-digit', 
-            minute: '2-digit',
-            hour12: true 
-        };
-        const timeString = now.toLocaleTimeString('en-US', options);
-        const loginElement = document.querySelector('.welcome-message p');
-        if (loginElement) {
-            loginElement.innerHTML = 
-                `Prime Member since 2022 | Last login: Today at ${timeString}`;
-        }
-    }
+    // Save to localStorage
+    localStorage.setItem('cart', JSON.stringify(cart));
     
-    function updateCartCount() {
-        const cartBtn = document.querySelector('.cart-btn');
-        if (cartBtn) {
-            const cartCount = Math.floor(Math.random() * 5) + 1;
-            cartBtn.innerHTML = 
-                `<i class="fas fa-shopping-cart"></i> Cart (${cartCount})`;
-        }
-    }
+    // Update cart display
+    updateCartDisplay();
+    updateUserStats();
+}
+
+// Step 31: Handle wishlist add to cart
+function setupWishlistButtons() {
+    const wishlistButtons = document.querySelectorAll('.wishlist-btn');
     
-    function updatePrimeRenewal() {
-        const renewalDate = new Date();
-        renewalDate.setFullYear(2024, 11, 15); // Dec 15, 2024
-        const today = new Date();
-        const diffTime = renewalDate - today;
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-        
-        const statItem = document.querySelector('.user-stats .stat-item:nth-child(4) small');
-        if (statItem) {
-            if (diffDays > 0) {
-                statItem.textContent = `Renews in ${diffDays} days`;
-            } else {
-                statItem.textContent = 'Renews today';
-            }
-        }
-    }
+    // Product ID mapping for wishlist items (you can customize these)
+    const wishlistProducts = [
+        'e43638ce-6aa0-4b85-b27f-e1d07eb678c6', // Laptop Backpack
+        '15b6fc6f-327a-4ec4-896f-486349e85a3d', // Desk Lamp
+        '83d4ca15-0f35-48f9-b7f0-7b5a3b6a8c47'  // Coffee Maker
+    ];
     
-    function addEventListeners() {
-        // Order track buttons
-        document.querySelectorAll('.track-btn').forEach(button => {
-            button.addEventListener('click', function(e) {
-                e.preventDefault();
-                const orderText = this.parentElement.querySelector('h4').textContent;
-                alert(`Tracking order for: ${orderText}\n\nThis feature would show real-time tracking in a full application.`);
-            });
-        });
-        
-        // Wishlist buttons
-        document.querySelectorAll('.wishlist-btn').forEach(button => {
-            button.addEventListener('click', function() {
-                const itemName = this.parentElement.querySelector('h4').textContent;
-                const itemPrice = this.parentElement.querySelector('p').textContent;
+    wishlistButtons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+            const productId = wishlistProducts[index];
+            
+            // Disable button temporarily
+            button.disabled = true;
+            button.textContent = 'Adding...';
+            
+            // Add to cart
+            addToCart(productId);
+            
+            // Show feedback
+            setTimeout(() => {
+                button.textContent = 'Added ✓';
+                showNotification('Item added to cart!');
                 
-                // Visual feedback
-                const originalText = this.textContent;
-                this.textContent = 'Added to Cart!';
-                this.style.backgroundColor = '#28a745';
-                
-                // Update cart count
-                updateCartCount();
-                
+                // Reset button after 1.5 seconds
                 setTimeout(() => {
-                    this.textContent = originalText;
-                    this.style.backgroundColor = '';
-                    alert(`Added "${itemName}" (${itemPrice}) to your cart!`);
+                    button.textContent = 'Add to Cart';
+                    button.disabled = false;
                 }, 1500);
-            });
+            }, 300);
         });
-        
-        // Add payment method button
-        const addPaymentBtn = document.querySelector('.add-payment-btn');
-        if (addPaymentBtn) {
-            addPaymentBtn.addEventListener('click', function() {
-                alert('Payment method form would open here in a full application.\n\nUsers could add credit cards, debit cards, or digital wallets.');
+    });
+}
+
+// Step 32: Setup wishlist navigation
+function setupWishlistNavigation() {
+    // Handle "View all items" link in wishlist section
+    const viewAllLinks = document.querySelectorAll('.view-all');
+    viewAllLinks.forEach(link => {
+        if (link.textContent.includes('items')) {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                goToWishlist();
             });
         }
-        
-        // View recommendations button
-        const viewRecommendationsBtn = document.querySelector('.view-recommendations-btn');
-        if (viewRecommendationsBtn) {
-            viewRecommendationsBtn.addEventListener('click', function(e) {
+    });
+    
+    // Handle wishlist nav link in header
+    const navLinks = document.querySelectorAll('.user-nav a');
+    navLinks.forEach(link => {
+        if (link.innerHTML.includes('Wish List')) {
+            link.addEventListener('click', (e) => {
                 e.preventDefault();
-                alert('Loading personalized recommendations based on your browsing and purchase history...');
+                goToWishlist();
             });
         }
-        
-        // Prime manage button
-        const primeManageBtn = document.querySelector('.prime-manage-btn');
-        if (primeManageBtn) {
-            primeManageBtn.addEventListener('click', function(e) {
+    });
+}
+
+// Step 33: Setup account profile navigation
+function setupAccountNavigation() {
+    // Handle account nav link in header
+    const navLinks = document.querySelectorAll('.user-nav a');
+    navLinks.forEach(link => {
+        if (link.innerHTML.includes('Account') && !link.innerHTML.includes('Orders')) {
+            link.addEventListener('click', (e) => {
                 e.preventDefault();
-                alert('Prime membership management portal would open here.\n\nFeatures: Renewal settings, payment method, member benefits.');
+                goToProfile();
             });
         }
-        
-        // Action links
-        document.querySelectorAll('.action-link').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const actionName = this.textContent.trim();
-                alert(`Opening ${actionName} settings...\n\nThis would navigate to the appropriate settings page.`);
-            });
+    });
+}
+
+// Step 34: Handle quick action links
+function setupQuickActions() {
+    const actionLinks = document.querySelectorAll('.action-link');
+    actionLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const text = link.textContent.trim();
+            
+            // Navigate to profile for profile-related actions
+            if (text.includes('Profile') || text.includes('Password') || 
+                text.includes('Privacy') || text.includes('Notification')) {
+                goToProfile();
+            } else {
+                showNotification(`Opening ${text}...`);
+            }
         });
-        
-        // View all links
-        document.querySelectorAll('.view-all').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const sectionName = this.parentElement.querySelector('h2').textContent;
-                alert(`Loading all ${sectionName}...\n\nThis would show a comprehensive list with search and filter options.`);
-            });
+    });
+}
+
+// Step 35: Setup cart button
+function setupCartButton() {
+    const cartButton = document.querySelector('.cart-btn');
+    if (cartButton) {
+        cartButton.addEventListener('click', (e) => {
+            e.preventDefault();
+            goToCart();
         });
+    }
+}
+
+// Step 36: Setup orders navigation
+function setupOrdersNavigation() {
+    // Handle "View all orders" link
+    const viewAllLinks = document.querySelectorAll('.view-all');
+    viewAllLinks.forEach(link => {
+        if (link.textContent.includes('orders')) {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                goToOrders();
+            });
+        }
+    });
+    
+    // Handle clicking on order items and their buttons
+    const orderItems = document.querySelectorAll('.order-item');
+    orderItems.forEach(item => {
+        // Make the whole order item clickable
+        item.style.cursor = 'pointer';
         
-        // Navigation links
-        const navLinks = document.querySelectorAll('.user-nav a');
-        navLinks.forEach(link => {
-            link.addEventListener('click', function(e) {
-                if (this.getAttribute('href') === '#' || this.classList.contains('cart-btn')) {
-                    e.preventDefault();
-                    
-                    // Remove active state from all nav links
-                    navLinks.forEach(l => l.style.backgroundColor = '');
-                    
-                    // Add active state to clicked link
-                    this.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
-                    
-                    // Special handling for cart button
-                    if (this.classList.contains('cart-btn')) {
-                        alert('Your cart would open here with all selected items.');
-                    }
+        // Get the track button
+        const trackBtn = item.querySelector('.track-btn');
+        
+        // Handle track button clicks (go to tracking page)
+        if (trackBtn) {
+            trackBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                e.stopPropagation(); // Stop event from bubbling to order item
+                
+                // Check if it's a "Track Package" button or other button
+                if (trackBtn.textContent.includes('Track')) {
+                    goToTracking();
+                } else {
+                    // For "View Details" or "Buy Again" buttons, go to orders
+                    goToOrders();
                 }
             });
-        });
+        }
         
-        // Footer links
-        document.querySelectorAll('.footer-links a').forEach(link => {
-            link.addEventListener('click', function(e) {
+        // Make the order item itself clickable (goes to orders page)
+        item.addEventListener('click', (e) => {
+            // Don't navigate if clicking the button (already handled above)
+            if (e.target.closest('.track-btn')) {
+                return;
+            }
+            goToOrders();
+        });
+    });
+    
+    // Handle "Orders" nav link in header
+    const navLinks = document.querySelectorAll('.user-nav a');
+    navLinks.forEach(link => {
+        if (link.innerHTML.includes('Orders')) {
+            link.addEventListener('click', (e) => {
                 e.preventDefault();
-                const linkText = this.textContent;
-                console.log(`Footer link clicked: ${linkText}`);
-                // In a real application, this would navigate to the appropriate page
+                goToOrders();
             });
+        }
+    });
+}
+
+// Step 37: Update user stats with cart info
+function updateUserStats() {
+    const cart = loadCart();
+    const cartQuantity = calculateCartQuantity();
+    
+    // Update the "In transit" stat with actual cart items
+    const statItems = document.querySelectorAll('.stat-item');
+    if (statItems.length >= 3) {
+        const cartStatDiv = statItems[2].querySelector('div');
+        if (cartStatDiv) {
+            cartStatDiv.textContent = `${cartQuantity} Items`;
+        }
+    }
+}
+
+// Step 38: Close modals when clicking outside
+function setupModalClose() {
+    const modals = document.querySelectorAll('.modal');
+    modals.forEach(modal => {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+            }
+        });
+    });
+}
+
+// Step 39: Initialize everything when page loads
+function init() {
+    console.log('Account page loaded');
+    
+    // Update cart display
+    updateCartDisplay();
+    updateUserStats();
+    
+    // Render dynamic content
+    renderPaymentMethods();
+    renderAddresses();
+    
+    // Setup interactive elements
+    setupWishlistButtons();
+    setupWishlistNavigation();
+    setupAccountNavigation();
+    setupQuickActions();
+    setupCartButton();
+    setupOrdersNavigation();
+    setupModalClose();
+    
+    // Show welcome message
+    setTimeout(() => {
+        showNotification('Welcome back, John!');
+    }, 500);
+}
+
+// Step 40: Run initialization when DOM is ready
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+} else {
+    init();
+}
+
+// Step 41: Close modal with Escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.classList.remove('active');
         });
     }
-    
-    function initializeDemoFeatures() {
-        // Simulate order status updates
-        simulateOrderUpdates();
-        
-        // Add placeholder image loading simulation
-        simulateImageLoading();
-        
-        // Add live user stats updates
-        updateUserStats();
-    }
-    
-    function simulateOrderUpdates() {
-        // Randomly update order statuses (for demo purposes)
-        setInterval(() => {
-            const processingOrders = document.querySelectorAll('.status-processing');
-            if (processingOrders.length > 0) {
-                processingOrders.forEach(order => {
-                    if (Math.random() > 0.7) {
-                        order.textContent = 'Shipped';
-                        order.className = 'order-status status-delivered';
-                        order.parentElement.querySelector('.track-btn').textContent = 'Track Package';
-                    }
-                });
-            }
-        }, 10000); // Check every 10 seconds
-    }
-    
-    function simulateImageLoading() {
-        // In a real application, this would load actual product images
-        // For now, we'll just add a loading simulation
-        setTimeout(() => {
-            const placeholders = document.querySelectorAll('.placeholder-img');
-            placeholders.forEach(placeholder => {
-                placeholder.style.animation = 'none';
-                placeholder.style.background = '#f0f0f0';
-                placeholder.innerHTML = '<i class="fas fa-image" style="font-size: 24px; color: #ccc; line-height: 120px;"></i>';
-            });
-        }, 2000);
-    }
-    
-    function updateUserStats() {
-        // Simulate live updates to user stats
-        setInterval(() => {
-            const pointsElement = document.querySelector('.stat-item:nth-child(2) div');
-            if (pointsElement) {
-                const currentPoints = parseInt(pointsElement.textContent);
-                const newPoints = currentPoints + Math.floor(Math.random() * 3);
-                pointsElement.textContent = `${newPoints} Points`;
-            }
-            
-            const transitElement = document.querySelector('.stat-item:nth-child(3) div');
-            if (transitElement) {
-                const currentItems = parseInt(transitElement.textContent);
-                // Randomly update items in transit
-                if (Math.random() > 0.8) {
-                    const newItems = Math.max(0, currentItems - 1);
-                    transitElement.textContent = `${newItems} Items`;
-                }
-            }
-        }, 15000); // Update every 15 seconds
-    }
-    
-    // ===== UTILITY FUNCTIONS =====
-    
-    function showNotification(message, type = 'info') {
-        // Create notification element
-        const notification = document.createElement('div');
-        notification.className = `notification notification-${type}`;
-        notification.innerHTML = `
-            <span>${message}</span>
-            <button class="notification-close">&times;</button>
-        `;
-        
-        // Add styles
-        notification.style.cssText = `
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#17a2b8'};
-            color: white;
-            padding: 15px 20px;
-            border-radius: 5px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            z-index: 10000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            min-width: 300px;
-            animation: slideIn 0.3s ease;
-        `;
-        
-        // Add close button functionality
-        notification.querySelector('.notification-close').addEventListener('click', function() {
-            notification.style.animation = 'slideOut 0.3s ease';
-            setTimeout(() => notification.remove(), 300);
-        });
-        
-        // Add to document
-        document.body.appendChild(notification);
-        
-        // Auto-remove after 5 seconds
-        setTimeout(() => {
-            if (notification.parentElement) {
-                notification.style.animation = 'slideOut 0.3s ease';
-                setTimeout(() => notification.remove(), 300);
-            }
-        }, 5000);
-        
-        // Add animation keyframes
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes slideIn {
-                from { transform: translateX(100%); opacity: 0; }
-                to { transform: translateX(0); opacity: 1; }
-            }
-            @keyframes slideOut {
-                from { transform: translateX(0); opacity: 1; }
-                to { transform: translateX(100%); opacity: 0; }
-            }
-        `;
-        document.head.appendChild(style);
-    }
-    
-    // ===== DEMO MODE CONTROLS =====
-    
-    // Add demo mode controls (for presentation purposes)
-    function addDemoControls() {
-        const demoControls = document.createElement('div');
-        demoControls.id = 'demo-controls';
-        demoControls.innerHTML = `
-            <div style="position: fixed; bottom: 20px; right: 20px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); z-index: 1000;">
-                <h4 style="margin-bottom: 10px; color: #333;">Demo Controls</h4>
-                <button id="simulate-order" style="background: #ff9900; color: white; border: none; padding: 8px 12px; border-radius: 4px; margin: 5px; cursor: pointer;">Simulate New Order</button>
-                <button id="add-wishlist" style="background: #28a745; color: white; border: none; padding: 8px 12px; border-radius: 4px; margin: 5px; cursor: pointer;">Add Wishlist Item</button>
-                <button id="update-points" style="background: #17a2b8; color: white; border: none; padding: 8px 12px; border-radius: 4px; margin: 5px; cursor: pointer;">Update Points</button>
-            </div>
-        `;
-        
-        document.body.appendChild(demoControls);
-        
-        // Add demo control event listeners
-        document.getElementById('simulate-order').addEventListener('click', simulateNewOrder);
-        document.getElementById('add-wishlist').addEventListener('click', simulateNewWishlistItem);
-        document.getElementById('update-points').addEventListener('click', updatePointsManually);
-    }
-    
-    function simulateNewOrder() {
-        const orderGrid = document.querySelector('.order-grid');
-        if (orderGrid) {
-            const newOrder = document.createElement('div');
-            newOrder.className = 'order-item';
-            newOrder.innerHTML = `
-                <div class="order-date">Order #112-456789-${Math.floor(Math.random() * 900000) + 100000} | Just now</div>
-                <h4>Demo Product</h4>
-                <div class="order-total">$${(Math.random() * 100 + 10).toFixed(2)}</div>
-                <span class="order-status status-processing">Processing</span>
-                <a href="#" class="btn track-btn">View Details</a>
-            `;
-            orderGrid.prepend(newOrder);
-            
-            // Update order count
-            const orderStat = document.querySelector('.stat-item:nth-child(1) div');
-            if (orderStat) {
-                const currentOrders = parseInt(orderStat.textContent);
-                orderStat.textContent = `${currentOrders + 1} Orders`;
-            }
-            
-            showNotification('New order received!', 'success');
-        }
-    }
-    
-    function simulateNewWishlistItem() {
-        const wishlistGrid = document.querySelector('.wishlist-grid');
-        if (wishlistGrid) {
-            const newItem = document.createElement('div');
-            newItem.className = 'wishlist-item';
-            newItem.innerHTML = `
-                <div class="placeholder-img" style="height: 150px;"></div>
-                <h4>New Demo Item</h4>
-                <p>$${(Math.random() * 100 + 10).toFixed(2)}</p>
-                <button class="btn wishlist-btn">Add to Cart</button>
-            `;
-            wishlistGrid.appendChild(newItem);
-            showNotification('New item added to wishlist!', 'success');
-        }
-    }
-    
-    function updatePointsManually() {
-        const pointsElement = document.querySelector('.stat-item:nth-child(2) div');
-        if (pointsElement) {
-            const currentPoints = parseInt(pointsElement.textContent);
-            const newPoints = currentPoints + 50;
-            pointsElement.textContent = `${newPoints} Points`;
-            showNotification('+50 Reward Points added!', 'success');
-        }
-    }
-    
-    // Uncomment the line below to enable demo controls during presentation
-    // addDemoControls();
 });
