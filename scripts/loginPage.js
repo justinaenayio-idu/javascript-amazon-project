@@ -1,4 +1,6 @@
 // ===== EXISTING TOGGLE CODE =====
+// This section handles the sliding animation between Sign Up and Login forms
+
 const container = document.getElementById('container');
 const registerBtn = document.getElementById('register');
 const loginBtn = document.getElementById('login');

@@ -657,7 +657,7 @@ function init() {
     
     // Show welcome message
     setTimeout(() => {
-        showNotification('Welcome back, John!');
+        showNotification('Welcome back!');
     }, 500);
 }
 

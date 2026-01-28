@@ -126,7 +126,7 @@ function renderProductsGrid() {
         
         const productId =button.dataset.productId;
         addToCart(productId);
-        updateCartQuantity();
+        updateCartQuantity(productId);
       });
     });
 }
