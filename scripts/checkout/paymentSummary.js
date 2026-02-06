@@ -95,6 +95,6 @@ export function renderPaymentSummary() {
         console.log('Unexpected error placing order:', error);
       }
       
-      window.location.href = 'orders.html';
+      window.location.href = 'paymentOptions.html';
     });
 }
